@@ -1,68 +1,500 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+/* stylelint-disable custom-property-pattern */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+/* stylelint-disable-next-line import-notation */
+@import 'tailwindcss';
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+@theme {
+  /* #region Color Palette */
+
+  /* Gray */
+  --color-gray-950: rgb(23 23 23);
+  --color-gray-900: rgb(28 28 28);
+  --color-gray-800: rgb(41 41 41);
+  --color-gray-700: rgb(51 51 51);
+  --color-gray-600: rgb(92 92 92);
+  --color-gray-500: rgb(123 123 123);
+  --color-gray-400: rgb(163 163 163);
+  --color-gray-300: rgb(209 209 209);
+  --color-gray-200: rgb(235 235 235);
+  --color-gray-100: rgb(245 245 245);
+  --color-gray-50: rgb(247 247 247);
+  --color-gray-0: rgb(255 255 255);
+  --color-gray-alpha-24: rgb(163 163 163 / 24%);
+  --color-gray-alpha-16: rgb(163 163 163 / 16%);
+  --color-gray-alpha-10: rgb(163 163 163 / 10%);
+
+  /* Slate */
+  --color-slate-950: rgb(14 18 27);
+  --color-slate-900: rgb(24 27 37);
+  --color-slate-800: rgb(34 37 48);
+  --color-slate-700: rgb(43 48 59);
+  --color-slate-600: rgb(82 88 102);
+  --color-slate-500: rgb(113 119 132);
+  --color-slate-400: rgb(153 160 174);
+  --color-slate-300: rgb(202 207 216);
+  --color-slate-200: rgb(225 228 234);
+  --color-slate-100: rgb(242 245 248);
+  --color-slate-50: rgb(245 247 250);
+  --color-slate-0: rgb(255 255 255);
+  --color-slate-alpha-24: rgb(153 160 174 / 24%);
+  --color-slate-alpha-16: rgb(153 160 174 / 16%);
+  --color-slate-alpha-10: rgb(153 160 174 / 10%);
+
+  /* Neutral */
+  --color-neutral-950: var(--color-slate-950);
+  --color-neutral-900: var(--color-slate-900);
+  --color-neutral-800: var(--color-slate-800);
+  --color-neutral-700: var(--color-slate-700);
+  --color-neutral-600: var(--color-slate-600);
+  --color-neutral-500: var(--color-slate-500);
+  --color-neutral-400: var(--color-slate-400);
+  --color-neutral-300: var(--color-slate-300);
+  --color-neutral-200: var(--color-slate-200);
+  --color-neutral-100: var(--color-slate-100);
+  --color-neutral-50: var(--color-slate-50);
+  --color-neutral-0: var(--color-slate-0);
+  --color-neutral-alpha-24: var(--color-slate-alpha-24);
+  --color-neutral-alpha-16: var(--color-slate-alpha-16);
+  --color-neutral-alpha-10: var(--color-slate-alpha-10);
+
+  /* Blue */
+  --color-blue-950: rgb(18 35 104);
+  --color-blue-900: rgb(24 47 139);
+  --color-blue-800: rgb(31 59 173);
+  --color-blue-700: rgb(37 71 208);
+  --color-blue-600: rgb(53 89 233);
+  --color-blue-500: rgb(51 92 255);
+  --color-blue-400: rgb(104 149 255);
+  --color-blue-300: rgb(151 186 255);
+  --color-blue-200: rgb(192 213 255);
+  --color-blue-100: rgb(213 226 255);
+  --color-blue-50: rgb(235 241 255);
+  --color-blue-alpha-24: rgb(71 108 255 / 24%);
+  --color-blue-alpha-16: rgb(71 108 255 / 16%);
+  --color-blue-alpha-10: rgb(71 108 255 / 10%);
+
+  /* Orange */
+  --color-orange-950: rgb(113 51 10);
+  --color-orange-900: rgb(150 68 13);
+  --color-orange-800: rgb(183 83 16);
+  --color-orange-700: rgb(206 94 18);
+  --color-orange-600: rgb(225 102 20);
+  --color-orange-500: rgb(250 115 25);
+  --color-orange-400: rgb(255 164 104);
+  --color-orange-300: rgb(255 193 151);
+  --color-orange-200: rgb(255 217 192);
+  --color-orange-100: rgb(255 230 213);
+  --color-orange-50: rgb(255 243 235);
+  --color-orange-alpha-24: rgb(255 145 71 / 24%);
+  --color-orange-alpha-16: rgb(255 145 71 / 16%);
+  --color-orange-alpha-10: rgb(255 145 71 / 10%);
+
+  /* Red */
+  --color-red-950: rgb(104 18 25);
+  --color-red-900: rgb(139 24 34);
+  --color-red-800: rgb(173 31 43);
+  --color-red-700: rgb(208 37 51);
+  --color-red-600: rgb(233 53 68);
+  --color-red-500: rgb(251 55 72);
+  --color-red-400: rgb(255 104 117);
+  --color-red-300: rgb(255 151 160);
+  --color-red-200: rgb(255 192 197);
+  --color-red-100: rgb(255 213 216);
+  --color-red-50: rgb(255 235 236);
+  --color-red-alpha-24: rgb(251 55 72 / 24%);
+  --color-red-alpha-16: rgb(251 55 72 / 16%);
+  --color-red-alpha-10: rgb(251 55 72 / 10%);
+
+  /* Yellow */
+  --color-yellow-950: rgb(98 76 24);
+  --color-yellow-900: rgb(134 102 29);
+  --color-yellow-800: rgb(167 128 37);
+  --color-yellow-700: rgb(201 154 44);
+  --color-yellow-600: rgb(230 168 25);
+  --color-yellow-500: rgb(246 181 30);
+  --color-yellow-400: rgb(255 210 104);
+  --color-yellow-300: rgb(255 224 151);
+  --color-yellow-200: rgb(255 236 192);
+  --color-yellow-100: rgb(255 239 204);
+  --color-yellow-50: rgb(255 244 214);
+  --color-yellow-alpha-24: rgb(251 198 75 / 24%);
+  --color-yellow-alpha-16: rgb(251 198 75 / 16%);
+  --color-yellow-alpha-10: rgb(251 198 75 / 10%);
+
+  /* Green */
+  --color-green-950: rgb(11 70 39);
+  --color-green-900: rgb(22 100 59);
+  --color-green-800: rgb(26 117 68);
+  --color-green-700: rgb(23 140 78);
+  --color-green-600: rgb(29 175 97);
+  --color-green-500: rgb(31 193 107);
+  --color-green-400: rgb(62 224 137);
+  --color-green-300: rgb(132 235 180);
+  --color-green-200: rgb(194 245 218);
+  --color-green-100: rgb(208 251 233);
+  --color-green-50: rgb(224 250 236);
+  --color-green-alpha-24: rgb(31 193 107 / 24%);
+  --color-green-alpha-16: rgb(31 193 107 / 16%);
+  --color-green-alpha-10: rgb(31 193 107 / 10%);
+
+  /* Purple */
+  --color-purple-950: rgb(53 26 117);
+  --color-purple-900: rgb(61 29 134);
+  --color-purple-800: rgb(76 37 167);
+  --color-purple-700: rgb(91 44 201);
+  --color-purple-600: rgb(105 62 224);
+  --color-purple-500: rgb(125 82 244);
+  --color-purple-400: rgb(140 113 246);
+  --color-purple-300: rgb(168 151 255);
+  --color-purple-200: rgb(202 192 255);
+  --color-purple-100: rgb(220 213 255);
+  --color-purple-50: rgb(239 235 255);
+  --color-purple-alpha-24: rgb(120 77 239 / 24%);
+  --color-purple-alpha-16: rgb(120 77 239 / 16%);
+  --color-purple-alpha-10: rgb(120 77 239 / 10%);
+
+  /* Pink */
+  --color-pink-950: rgb(104 18 61);
+  --color-pink-900: rgb(139 24 82);
+  --color-pink-800: rgb(173 31 102);
+  --color-pink-700: rgb(208 37 122);
+  --color-pink-600: rgb(233 53 143);
+  --color-pink-500: rgb(251 75 163);
+  --color-pink-400: rgb(255 104 179);
+  --color-pink-300: rgb(255 151 203);
+  --color-pink-200: rgb(255 192 223);
+  --color-pink-100: rgb(255 213 234);
+  --color-pink-50: rgb(255 235 244);
+  --color-pink-alpha-24: rgb(251 75 163 / 24%);
+  --color-pink-alpha-16: rgb(251 75 163 / 16%);
+  --color-pink-alpha-10: rgb(251 75 163 / 10%);
+
+  /* Teal */
+  --color-teal-950: rgb(11 70 62);
+  --color-teal-900: rgb(22 100 90);
+  --color-teal-800: rgb(26 117 105);
+  --color-teal-700: rgb(23 140 125);
+  --color-teal-600: rgb(29 175 156);
+  --color-teal-500: rgb(34 211 187);
+  --color-teal-400: rgb(63 222 201);
+  --color-teal-300: rgb(132 235 221);
+  --color-teal-200: rgb(194 245 238);
+  --color-teal-100: rgb(208 251 245);
+  --color-teal-50: rgb(228 251 248);
+  --color-teal-alpha-24: rgb(34 211 187 / 24%);
+  --color-teal-alpha-16: rgb(34 211 187 / 16%);
+  --color-teal-alpha-10: rgb(34 211 187 / 10%);
+
+  /* Sky */
+  --color-sky-950: rgb(18 75 104);
+  --color-sky-900: rgb(24 101 139);
+  --color-sky-800: rgb(31 126 173);
+  --color-sky-700: rgb(37 151 208);
+  --color-sky-600: rgb(53 173 233);
+  --color-sky-500: rgb(71 194 255);
+  --color-sky-400: rgb(104 205 255);
+  --color-sky-300: rgb(151 220 255);
+  --color-sky-200: rgb(192 234 255);
+  --color-sky-100: rgb(213 241 255);
+  --color-sky-50: rgb(235 248 255);
+  --color-sky-alpha-24: rgb(71 194 255 / 24%);
+  --color-sky-alpha-16: rgb(71 194 255 / 16%);
+  --color-sky-alpha-10: rgb(71 194 255 / 10%);
+
+  /* White */
+  --color-static-white: rgb(255 255 255);
+  --color-white-alpha-24: rgb(255 255 255 / 24%);
+  --color-white-alpha-16: rgb(255 255 255 / 16%);
+  --color-white-alpha-10: rgb(255 255 255 / 10%);
+
+  /* Black */
+  --color-static-black: rgb(0 0 0);
+  --color-black-alpha-24: rgb(0 0 0 / 24%);
+  --color-black-alpha-16: rgb(0 0 0 / 16%);
+  --color-black-alpha-10: rgb(0 0 0 / 10%);
+
+  /* Overlay */
+  --color-overlay-gray: rgb(51 51 51 / 24%);
+  --color-overlay-slate: rgb(43 48 59 / 24%);
+  --color-overlay: var(--color-overlay-gray);
+
+  /* #endregion Color Palette */
+
+  /* #region Brand Colors */
+
+  /* Primary */
+  --color-primary-dark: var(--color-purple-800);
+  --color-primary-darker: var(--color-purple-700);
+  --color-primary-base: var(--color-purple-500);
+  --color-primary-alpha-24: var(--color-purple-alpha-24);
+  --color-primary-alpha-16: var(--color-purple-alpha-16);
+  --color-primary-alpha-10: var(--color-purple-alpha-10);
+
+  /* Background */
+  --color-bg-strong-950: var(--color-neutral-950);
+  --color-bg-surface-800: var(--color-neutral-800);
+  --color-bg-sub-300: var(--color-neutral-300);
+  --color-bg-soft-200: var(--color-neutral-200);
+  --color-bg-weak-50: var(--color-neutral-50);
+  --color-bg-white-0: var(--color-neutral-0);
+
+  /* Text */
+  --color-text-strong-950: var(--color-neutral-950);
+  --color-text-sub-600: var(--color-neutral-600);
+  --color-text-soft-400: var(--color-neutral-400);
+  --color-text-disabled-300: var(--color-neutral-300);
+  --color-text-white-0: var(--color-neutral-0);
+
+  /* Stroke */
+  --color-stroke-strong-950: var(--color-neutral-950);
+  --color-stroke-sub-300: var(--color-neutral-300);
+  --color-stroke-soft-200: var(--color-neutral-200);
+  --color-stroke-white-0: var(--color-neutral-0);
+
+  /* Faded */
+  --color-faded-dark: var(--color-neutral-800);
+  --color-faded-base: var(--color-neutral-500);
+  --color-faded-light: var(--color-neutral-200);
+  --color-faded-lighter: var(--color-neutral-100);
+
+  /* Information */
+  --color-information-dark: var(--color-blue-950);
+  --color-information-base: var(--color-blue-500);
+  --color-information-light: var(--color-blue-200);
+  --color-information-lighter: var(--color-blue-50);
+
+  /* Warning */
+  --color-warning-dark: var(--color-orange-950);
+  --color-warning-base: var(--color-orange-500);
+  --color-warning-light: var(--color-orange-200);
+  --color-warning-lighter: var(--color-orange-50);
+
+  /* Error */
+  --color-error-dark: var(--color-red-950);
+  --color-error-base: var(--color-red-500);
+  --color-error-light: var(--color-red-200);
+  --color-error-lighter: var(--color-red-50);
+
+  /* Success */
+  --color-success-dark: var(--color-green-950);
+  --color-success-base: var(--color-green-500);
+  --color-success-light: var(--color-green-200);
+  --color-success-lighter: var(--color-green-50);
+
+  /* Away */
+  --color-away-dark: var(--color-yellow-950);
+  --color-away-base: var(--color-yellow-500);
+  --color-away-light: var(--color-yellow-200);
+  --color-away-lighter: var(--color-yellow-50);
+
+  /* Feature */
+  --color-feature-dark: var(--color-purple-950);
+  --color-feature-base: var(--color-purple-500);
+  --color-feature-light: var(--color-purple-200);
+  --color-feature-lighter: var(--color-purple-50);
+
+  /* Verified */
+  --color-verified-dark: var(--color-sky-950);
+  --color-verified-base: var(--color-sky-500);
+  --color-verified-light: var(--color-sky-200);
+  --color-verified-lighter: var(--color-sky-50);
+
+  /* Highlighted */
+  --color-highlighted-dark: var(--color-pink-950);
+  --color-highlighted-base: var(--color-pink-500);
+  --color-highlighted-light: var(--color-pink-200);
+  --color-highlighted-lighter: var(--color-pink-50);
+
+  /* Stable */
+  --color-stable-dark: var(--color-teal-950);
+  --color-stable-base: var(--color-teal-500);
+  --color-stable-light: var(--color-teal-200);
+  --color-stable-lighter: var(--color-teal-50);
+
+  /* #endregion Brand Colors */
+
+  /* #region Font Sizes */
+
+  /* Title */
+  --text-title-h1: 3.5rem;
+  --text-title-h1--line-height: 4rem;
+  --text-title-h1--letter-spacing: -0.01em;
+  --text-title-h1--font-weight: 500;
+  --text-title-h2: 3rem;
+  --text-title-h2--line-height: 3.5rem;
+  --text-title-h2--letter-spacing: -0.01em;
+  --text-title-h2--font-weight: 500;
+  --text-title-h3: 2.5rem;
+  --text-title-h3--line-height: 3rem;
+  --text-title-h3--letter-spacing: -0.01em;
+  --text-title-h3--font-weight: 500;
+  --text-title-h4: 2rem;
+  --text-title-h4--line-height: 2.5rem;
+  --text-title-h4--letter-spacing: -0.005em;
+  --text-title-h4--font-weight: 500;
+  --text-title-h5: 1.5rem;
+  --text-title-h5--line-height: 2rem;
+  --text-title-h5--letter-spacing: 0em;
+  --text-title-h5--font-weight: 500;
+
+  /* Label */
+  --text-label-xl: 1.5rem;
+  --text-label-xl--line-height: 2rem;
+  --text-label-xl--letter-spacing: -0.015em;
+  --text-label-xl--font-weight: 500;
+  --text-label-lg: 1.125rem;
+  --text-label-lg--line-height: 1.5rem;
+  --text-label-lg--letter-spacing: -0.015em;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 1rem;
+  --text-label-md--line-height: 1.5rem;
+  --text-label-md--letter-spacing: -0.011em;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 0.875rem;
+  --text-label-sm--line-height: 1.25rem;
+  --text-label-sm--letter-spacing: -0.006em;
+  --text-label-sm--font-weight: 500;
+  --text-label-xs: 0.75rem;
+  --text-label-xs--line-height: 1rem;
+  --text-label-xs--letter-spacing: 0em;
+  --text-label-xs--font-weight: 500;
+
+  /* Paragraph */
+  --text-paragraph-xl: 1.5rem;
+  --text-paragraph-xl--line-height: 2rem;
+  --text-paragraph-xl--letter-spacing: -0.015em;
+  --text-paragraph-xl--font-weight: 400;
+  --text-paragraph-lg: 1.125rem;
+  --text-paragraph-lg--line-height: 1.5rem;
+  --text-paragraph-lg--letter-spacing: -0.015em;
+  --text-paragraph-lg--font-weight: 400;
+  --text-paragraph-md: 1rem;
+  --text-paragraph-md--line-height: 1.5rem;
+  --text-paragraph-md--letter-spacing: -0.011em;
+  --text-paragraph-md--font-weight: 400;
+  --text-paragraph-sm: 0.875rem;
+  --text-paragraph-sm--line-height: 1.25rem;
+  --text-paragraph-sm--letter-spacing: -0.006em;
+  --text-paragraph-sm--font-weight: 400;
+  --text-paragraph-xs: 0.75rem;
+  --text-paragraph-xs--line-height: 1rem;
+  --text-paragraph-xs--letter-spacing: 0em;
+  --text-paragraph-xs--font-weight: 400;
+
+  /* Subheading */
+  --text-subheading-md: 1rem;
+  --text-subheading-md--line-height: 1.5rem;
+  --text-subheading-md--letter-spacing: 0.06em;
+  --text-subheading-md--font-weight: 500;
+  --text-subheading-sm: 0.875rem;
+  --text-subheading-sm--line-height: 1.25rem;
+  --text-subheading-sm--letter-spacing: 0.06em;
+  --text-subheading-sm--font-weight: 500;
+  --text-subheading-xs: 0.75rem;
+  --text-subheading-xs--line-height: 1rem;
+  --text-subheading-xs--letter-spacing: 0.04em;
+  --text-subheading-xs--font-weight: 500;
+  --text-subheading-2xs: 0.6875rem;
+  --text-subheading-2xs--line-height: 0.75rem;
+  --text-subheading-2xs--letter-spacing: 0.02em;
+  --text-subheading-2xs--font-weight: 500;
+
+  /* Documentation */
+  --text-doc-label: 1.125rem;
+  --text-doc-label--line-height: 2rem;
+  --text-doc-label--letter-spacing: -0.015em;
+  --text-doc-label--font-weight: 500;
+  --text-doc-paragraph: 1.125rem;
+  --text-doc-paragraph--line-height: 2rem;
+  --text-doc-paragraph--letter-spacing: -0.015em;
+  --text-doc-paragraph--font-weight: 400;
+
+  /* #endregion Font Sizes */
+
+  /* #region Shadows */
+
+  --shadow-regular-xs: 0px 1px 2px 0px #0a0d1408;
+  --shadow-regular-sm: 0px 2px 4px 0px #1b1c1d0a;
+  --shadow-regular-md: 0px 16px 32px -12px #0e121b1a;
+  --shadow-button-primary-focus: 
+    0px 0px 0px 2px var(--color-bg-white-0),
+    0px 0px 0px 4px var(--color-neutral-alpha-10);
+  --shadow-button-important-focus: 
+    0px 0px 0px 2px var(--color-bg-white-0),
+    0px 0px 0px 4px var(--color-primary-alpha-16);
+  --shadow-button-error-focus: 
+    0px 0px 0px 2px var(--color-bg-white-0),
+    0px 0px 0px 4px var(--color-red-alpha-10);
+  --shadow-fancy-buttons-neutral: 
+    0px 1px 2px 0px #1b1c1d7a,
+    0px 0px 0px 1px #242628;
+  --shadow-fancy-buttons-primary: 
+    0px 1px 2px 0px #0e121b3d, 
+    0px 0px 0px 1px var(--color-primary-base);
+  --shadow-fancy-buttons-error: 
+    0px 1px 2px 0px #0e121b3d, 
+    0px 0px 0px 1px var(--color-error-base);
+  --shadow-fancy-buttons-stroke: 
+    0px 1px 3px 0px #0e121b1f, 
+    0px 0px 0px 1px var(--color-stroke-soft-200);
+  --shadow-toggle-switch: 
+    0px 6px 10px 0px #0e121b0f,
+    0px 2px 4px 0px #0e121b08;
+  --shadow-switch-thumb: 
+    0px 4px 8px 0px #1b1c1d0f,
+    0px 2px 4px 0px #0e121b14;
+  --shadow-tooltip: 
+    0px 12px 24px 0px #0e121b0f,
+    0px 1px 2px 0px #0e121b08;
+  --shadow-branding-neutral: 
+    0px 19px 8px rgb(31 31 31 / 1%),
+    0px 11px 6px rgb(31 31 31 / 4%),
+    0px 5px 5px rgb(31 31 31 / 7%),
+    0px 1px 3px rgb(31 31 31 / 8%),
+    0px 0px 0px 1px #292929,
+    inset 0px -0.5px 0.5px hsl(0deg 0% 100% / 24%),
+    inset 0px -0.5px 0.5px hsl(0deg 0% 100% / 24%);
+
+  /* #endregion Shadows */
+
+  /* #region Borders */
+
+  --radius-10: 0.625rem;
+  --radius-20: 1.25rem;
+
+  /* #endregion Borders */
+}
+
+html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
+  text-rendering: optimizelegibility;
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    /* -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important; */
+    background-clip: text;
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+    /* This is a bonus from here: https://github.com/nextui-org/nextui/issues/1346#issuecomment-1855635162 */
+    transition: background-color 5000s ease-in-out 0s;
   }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+}
+
+::selection {
+  background: rgb(var(--neutral-alpha-16));
+  text-shadow: none;
+}
+
+::-webkit-selection {
+  background: rgb(var(--neutral-alpha-16));
+  text-shadow: none;
 }
