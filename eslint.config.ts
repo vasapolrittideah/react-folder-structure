@@ -7,6 +7,7 @@ import prettier from 'eslint-plugin-prettier';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
+import storybook from 'eslint-plugin-storybook';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -22,6 +23,7 @@ export default defineConfig([
     extends: [
       js.configs.recommended,
       ...tseslint.configs.recommended,
+      ...storybook.configs['flat/recommended'],
       reactHooks.configs['recommended-latest'],
       reactRefresh.configs.vite,
     ],
@@ -100,7 +102,8 @@ export default defineConfig([
       'check-file/filename-naming-convention': [
         'error',
         {
-          '**/!(routes)/*.{ts,tsx}': 'KEBAB_CASE',
+          '**/*.{ts,tsx}': 'KEBAB_CASE',
+          ignore: ['*/src/routes/*.{ts,tsx}'],
         },
         {
           ignoreMiddleExtensions: true,
@@ -110,6 +113,7 @@ export default defineConfig([
         'error',
         {
           '**/*': 'KEBAB_CASE',
+          ignore: ['**/.*'],
         },
       ],
 
