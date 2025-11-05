@@ -7,7 +7,7 @@ const config = {
   bracketSpacing: true,
   endOfLine: 'auto',
   plugins: ['prettier-plugin-tailwindcss'],
-  tailwindFunctions: ['tv'],
+  tailwindFunctions: ['cn'],
 };
 
 export default config;

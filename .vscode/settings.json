@@ -11,5 +11,9 @@
   "[css]": {
     "editor.defaultFormatter": "stylelint.vscode-stylelint",
     "editor.colorDecorators": true
+  },
+  "tailwindCSS.experimental.classRegex": [["([\"'`][^\"'`]*.*?[\"'`])", "[\"'`]([^\"'`]*).*?[\"'`]"]],
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   }
 }
