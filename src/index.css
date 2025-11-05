@@ -465,6 +465,13 @@
   --radius-20: 1.25rem;
 
   /* #endregion Borders */
+
+  /* #region Font Families */
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+
+  /* #endregion Font Families */
 }
 
 html {
@@ -487,6 +494,10 @@ html {
     /* This is a bonus from here: https://github.com/nextui-org/nextui/issues/1346#issuecomment-1855635162 */
     transition: background-color 5000s ease-in-out 0s;
   }
+}
+
+body {
+  font-family: var(--font-sans);
 }
 
 ::selection {

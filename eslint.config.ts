@@ -102,8 +102,7 @@ export default defineConfig([
       'check-file/filename-naming-convention': [
         'error',
         {
-          '**/*.{ts,tsx}': 'KEBAB_CASE',
-          ignore: ['*/src/routes/*.{ts,tsx}'],
+          '**/!(routes)/*.{ts,tsx}': 'KEBAB_CASE',
         },
         {
           ignoreMiddleExtensions: true,
@@ -112,8 +111,7 @@ export default defineConfig([
       'check-file/folder-naming-convention': [
         'error',
         {
-          '**/*': 'KEBAB_CASE',
-          ignore: ['**/.*'],
+          '**/!(.*)': 'KEBAB_CASE',
         },
       ],
 
